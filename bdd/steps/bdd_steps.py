@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from os import environ
 from pathlib import Path
 from typing import Any
 
@@ -77,6 +78,10 @@ def hover_element(world: dict[str, Page], selector_type: str, selector: str):
 
 @when(parsers.parse('I fill element using {selector_type} "{selector}" with value "{value}"'))
 def fill_element(world: dict[str, Page], selector_type: str, selector: str, value: str):
+    env_reference = re.fullmatch(r"\$\{([A-Z_][A-Z0-9_]*)\}", value)
+    if env_reference:
+        variable = env_reference.group(1)
+        value = environ[variable]
     _locator(_page(world), selector_type, selector).fill(value)
 
 

@@ -5,6 +5,18 @@
   "cucumber.glue": [
     "bdd/steps/**/*.py"
   ],
+  "cucumber.parameterTypes": [
+    { "name": "url", "regexp": ".+" },
+    { "name": "selector_type", "regexp": "css|xpath" },
+    { "name": "selector", "regexp": ".+" },
+    { "name": "value", "regexp": ".+" },
+    { "name": "expected_url", "regexp": ".+" },
+    { "name": "expected_title", "regexp": ".+" },
+    { "name": "script", "regexp": ".+" },
+    { "name": "key", "regexp": ".+" },
+    { "name": "state", "regexp": "load|domcontentloaded|networkidle" },
+    { "name": "text", "regexp": ".+" }
+  ],
   "python.testing.pytestEnabled": true,
   "python.testing.unittestEnabled": false,
   "python.testing.pytestArgs": [
